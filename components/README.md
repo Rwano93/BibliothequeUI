@@ -404,6 +404,58 @@ bun add gsap
 
 ---
 
+## 15. card-stack — ruixen
+
+**Effet** : carousel 3D en éventail (fan/stack) — les cartes se déploient en arc avec perspective et profondeur, la carte active est mise en avant (lift + scale). Navigation : drag/swipe sur la carte active, clic sur une carte inactive pour la centrer, flèches clavier ←/→, dots, autoplay optionnel (pause au hover). Générique typé : `CardStack<T extends CardStackItem>`.
+
+**Deps externes** : `framer-motion`, `lucide-react`, `next` (utilise `next/link` + `next/image` non, juste `Link`). Toutes déjà dans `ui-library/`.
+
+**Import** :
+```ts
+import { CardStack, CardStackItem } from "@/components/ui/card-stack"
+```
+
+**Props principales** :
+```ts
+{
+  items: T[];                  // requis — { id, title, description?, imageSrc?, href?, tag? }
+  initialIndex?: number;       // défaut 0
+  maxVisible?: number;         // cartes visibles autour de l'active, défaut 7 (impair conseillé)
+  cardWidth?: number;          // défaut 520
+  cardHeight?: number;         // défaut 320
+  overlap?: number;            // 0..0.8, chevauchement, défaut 0.48
+  spreadDeg?: number;          // angle total de l'éventail, défaut 48
+  perspectivePx?: number;      // défaut 1100
+  depthPx?: number;            // recul en Z des cartes, défaut 140
+  tiltXDeg?: number;           // inclinaison des inactives, défaut 12
+  activeLiftPx?: number;       // défaut 22
+  activeScale?: number;        // défaut 1.03
+  inactiveScale?: number;      // défaut 0.94
+  springStiffness?: number;    // défaut 280
+  springDamping?: number;      // défaut 28
+  loop?: boolean;              // défaut true
+  autoAdvance?: boolean;       // défaut false
+  intervalMs?: number;         // défaut 2800 (min 700)
+  pauseOnHover?: boolean;      // défaut true
+  showDots?: boolean;          // défaut true
+  className?: string;
+  onChangeIndex?: (index: number, item: T) => void;
+  renderCard?: (item: T, state: { active: boolean }) => React.ReactNode;  // custom render
+}
+```
+
+**Accessibilité / motion** : respecte `prefers-reduced-motion` (désactive autoplay + animations d'entrée). Stage focusable au clavier.
+
+**Gotchas** :
+- `"use client"` requis (déjà présent).
+- Dépend de `next/link` → pour un projet **non-Next** (Vite/CRA), remplace `import Link from "next/link"` par un `<a>` simple.
+- `renderCard` permet de remplacer entièrement le rendu de carte (le défaut affiche image + titre + description avec gradient).
+- Le `translateZ` est appliqué via un wrapper enfant (framer n'anime pas translateZ de façon fiable dans `animate`).
+
+**Demo** : voir `card-stack.demo.tsx` (5 cartes bagnoles de luxe, images Unsplash, autoplay 2s).
+
+---
+
 ## Notes d'intégration
 
 - Les composants Remotion (marker-highlight, grid-pixelate-wipe, remocn-perspective-marquee) doivent être rendus dans un `<Player>` (`@remotion/player`) ou dans une Composition Remotion. Ils ne s'affichent pas tels quels comme composants React standards.

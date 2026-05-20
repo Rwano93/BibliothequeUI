@@ -64,6 +64,7 @@ Voir [components/README.md](components/README.md) pour la table complète avec p
 | integration-hero | community | Section hero "Integrations" — 2 rangées de logos en marquee + CTA, dark mode | shadcn/button (`npx shadcn add button`) |
 | cinematic-landing-hero | community | Hero scroll-driven GSAP — depth card + iPhone mockup + CTAs App Store/Google Play | gsap (+ ScrollTrigger), `@/lib/utils` |
 | glassmorphism-trust-hero | community | Hero 2 colonnes — stats card glass + marquee logos clients + trust signals | lucide-react |
+| card-stack | ruixen | Carousel 3D en éventail — drag/swipe, autoplay, clavier, dots, generic typé | framer-motion, lucide-react, next |
 
 ## 4. Skill UI UX Pro Max — ce qu'il contient
 
