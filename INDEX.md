@@ -62,6 +62,8 @@ Voir [components/README.md](components/README.md) pour la table complète avec p
 | ai-prompt-box | community | Champ prompt IA (textarea + upload + voice + toggles Search/Think/Canvas) | @radix-ui/react-tooltip, @radix-ui/react-dialog, framer-motion, lucide-react |
 | tube-cursor | Rahil Vahora | Hero fullscreen WebGL — tubes animés au curseur, click = random colors | — (three.js chargé en CDN runtime) |
 | integration-hero | community | Section hero "Integrations" — 2 rangées de logos en marquee + CTA, dark mode | shadcn/button (`npx shadcn add button`) |
+| cinematic-landing-hero | community | Hero scroll-driven GSAP — depth card + iPhone mockup + CTAs App Store/Google Play | gsap (+ ScrollTrigger), `@/lib/utils` |
+| glassmorphism-trust-hero | community | Hero 2 colonnes — stats card glass + marquee logos clients + trust signals | lucide-react |
 
 ## 4. Skill UI UX Pro Max — ce qu'il contient
 

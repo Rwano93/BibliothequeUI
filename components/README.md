@@ -342,6 +342,68 @@ npx shadcn@latest add button
 
 ---
 
+## 13. cinematic-landing-hero — community
+
+**Effet** : hero scroll-driven cinématique GSAP — gros tagline en deux lignes (track + reveal), puis carte premium "depth card" (gradient bleu profond) qui monte du bas, s'étend en plein écran, révèle un mockup iPhone réaliste (Dynamic Island, hardware buttons, widgets, progress ring animé avec counter), avec floating badges glass, puis se réduit pour révéler les CTAs App Store / Google Play en boutons tactiles. **~7000px de scroll pinné**, parallaxe 3D du mockup au mouvement souris, film grain et grid background.
+
+**Deps externes** : **`gsap`** (avec ScrollTrigger). Le `cn` utility est attendu dans `@/lib/utils` (fourni par shadcn init).
+```bash
+cd /Users/erwangueganic/ui-library
+bun add gsap
+# si `@/lib/utils` pas encore là : npx shadcn@latest init (et accepter le défaut)
+```
+
+**Import** : `import { CinematicHero } from "@/components/ui/cinematic-landing-hero"`
+
+**Props** (toutes optionnelles, defaults pour app "Sobers" 12-step recovery — à override pour ton produit) :
+```ts
+{
+  brandName?: string;                 // défaut "Sobers" — gros mot en CAPS
+  tagline1?: string;                  // ligne 1 du hero
+  tagline2?: string;                  // ligne 2 (revealed via clip-path)
+  cardHeading?: string;               // titre dans la depth card
+  cardDescription?: React.ReactNode;  // accepte du JSX
+  metricValue?: number;               // chiffre dans la progress ring du phone (animé de 0 à cette valeur)
+  metricLabel?: string;               // label sous le chiffre (ex "Days Sober")
+  ctaHeading?: string;                // headline finale
+  ctaDescription?: string;            // sous-texte de la CTA
+  className?: string;
+}
+```
+
+**Variables Tailwind requises** : utilise `var(--color-foreground)`, `var(--color-background)` et `text-muted-foreground` (Tailwind v4 + shadcn theme). Le projet `ui-library/` a déjà ça en Tailwind v4.
+
+**Gotchas** :
+- **Composant lourd** : ~7000px de scroll, GSAP ScrollTrigger pinné. À utiliser comme hero unique de page (landing top-of-funnel), pas en milieu de page.
+- **Suit le scroll global** → encapsule-le dans une page dédiée et garde le contenu suivant en dessous, séparé par un padding-top conséquent.
+- Le mockup iPhone est hardcodé en design "tracking app" (rings, widgets) — pour un autre produit (ex auto, dashboard), il faudrait modifier l'intérieur de l'écran directement dans le fichier.
+- `"use client"` requis (déjà présent).
+- Crée son propre `<style dangerouslySetInnerHTML>` au runtime — ok en SSR/RSC car React le rend post-hydration.
+
+**Demo** : voir `cinematic-landing-hero.demo.tsx`.
+
+---
+
+## 14. glassmorphism-trust-hero — community
+
+**Effet** : hero deux colonnes — à gauche badge + grand titre tracking-tight (avec mot accentué en gradient white→amber), description et CTAs (primary white + outline glass) ; à droite deux cartes glassmorphism empilées : stats card (progress bar 98%, mini stats grid, pills ACTIVE/PREMIUM avec ping animé) + marquee card de logos clients (icônes lucide en place des PNG, grayscale → couleur au hover). Background image masqué top/bottom (gradient mask).
+
+**Deps externes** : `lucide-react` uniquement (déjà installé dans `ui-library/`).
+
+**Import** : `import HeroSection from "@/components/ui/glassmorphism-trust-hero"` (export default)
+
+**Props** : aucune — section figée (badge, titre, description, stats, logos hardcodés dans le fichier). À éditer directement pour adapter au produit.
+
+**Image background** : URL Unsplash (`photo-1451187580459-43490279c0fa` — abstract dark digital) à 40% d'opacité avec mask top/bottom. Dégrade gracieusement vers le `zinc-950` si l'image ne charge pas.
+
+**Animations** : `fadeSlideIn` au mount (staggered via classes `delay-100..500`) + `marquee` 40s linear infinite pour les logos. CSS scoped via `<style>` inline.
+
+**Bon cas d'usage** : landing top-of-funnel quand t'as besoin de **trust signals visibles immédiatement** (stats, logos clients, satisfaction) sans scroll. Plus statique que [cinematic-landing-hero](cinematic-landing-hero.tsx) — pas de scroll trigger, charge instantanée.
+
+**Demo** : voir `glassmorphism-trust-hero.demo.tsx`.
+
+---
+
 ## Notes d'intégration
 
 - Les composants Remotion (marker-highlight, grid-pixelate-wipe, remocn-perspective-marquee) doivent être rendus dans un `<Player>` (`@remotion/player`) ou dans une Composition Remotion. Ils ne s'affichent pas tels quels comme composants React standards.
