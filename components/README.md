@@ -456,6 +456,103 @@ import { CardStack, CardStackItem } from "@/components/ui/card-stack"
 
 ---
 
+## 16. splite — Spline 3D scene
+
+**Effet** : charge une scène 3D interactive Spline en lazy/Suspense. Wrapper léger autour de `@splinetool/react-spline`.
+
+**Deps externes** : `@splinetool/runtime`, `@splinetool/react-spline`.
+```bash
+cd /Users/erwangueganic/ui-library
+bun add @splinetool/runtime @splinetool/react-spline
+```
+
+**Import** : `import { SplineScene } from "@/components/ui/splite"`
+
+**Props** :
+```ts
+{
+  scene: string;       // URL .splinecode (depuis spline.design, export "code")
+  className?: string;
+}
+```
+
+**Gotchas** :
+- `"use client"` requis (déjà présent), lazy-loaded → fallback `<span class="loader">` pendant le chargement. **Définir une classe CSS `.loader`** dans ton globals (sinon le fallback est invisible).
+- Lourd (runtime WebGL Spline ~chargé du CDN Spline). À réserver à une section hero, pas en multi-instances.
+- La scène par défaut de la demo (`kZDDjO5HuC9GJUM2`) est un robot Spline public. Remplace par ta propre scène exportée.
+
+**Demo** : voir `splite.demo.tsx` (Card noire + Spotlight + texte à gauche, scène 3D à droite). Nécessite `card` (shadcn → `npx shadcn add card`) et `spotlight` (ci-dessous).
+
+---
+
+## 17. spotlight — aceternity
+
+**Effet** : grand spotlight SVG flou en position absolue (effet "projecteur" en haut d'une section sombre). Statique, animé via la keyframe `animate-spotlight`.
+
+**Deps externes** : aucune (juste `cn` depuis `@/lib/utils`).
+
+**Import** : `import { Spotlight } from "@/components/ui/spotlight"`
+
+**Props** : `{ className?: string; fill?: string }` (couleur de l'ellipse, défaut white).
+
+**⚠️ Requis** : la classe `animate-spotlight` n'existe pas par défaut. Ajoute la keyframe dans ta config Tailwind (ou globals CSS) :
+```css
+@keyframes spotlight { 0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); } 100% { opacity: 1; transform: translate(-50%, -40%) scale(1); } }
+.animate-spotlight { animation: spotlight 2s ease 0.75s 1 forwards; }
+```
+Sinon le spotlight reste en `opacity-0` (invisible).
+
+**Demo** : utilisé dans `splite.demo.tsx`.
+
+---
+
+## 18. spotlight-cursor — ibelick
+
+**Effet** : spotlight qui **suit le curseur** dans son conteneur parent (radial gradient flou, spring framer-motion, apparaît au hover). Variante "mouse-follow" — à ne pas confondre avec l'aceternity statique ci-dessus.
+
+> ⚠️ Renommé `spotlight-cursor` (le fichier d'origine s'appelait aussi `spotlight` et exportait aussi `Spotlight` → collision évitée). L'export reste `Spotlight`, importe-le sous alias si tu utilises les deux : `import { Spotlight as SpotlightCursor } from "@/components/ui/spotlight-cursor"`.
+
+**Deps externes** : `framer-motion` (déjà installé).
+
+**Props** : `{ className?: string; size?: number (défaut 200); springOptions?: SpringOptions }`.
+
+**Note** : se place comme enfant direct d'un conteneur — il force `position: relative` + `overflow: hidden` sur le parent automatiquement.
+
+---
+
+## 19. scroll-expansion-hero — community
+
+**Effet** : hero où un média (vidéo ou image) **s'agrandit au scroll/swipe** jusqu'à remplir l'écran, le titre se sépare en deux et glisse sur les côtés, puis le contenu (children) apparaît en dessous une fois le média pleinement étendu. Background image en fondu. Hijack du scroll tant que le média n'est pas étendu.
+
+**Deps externes** : `framer-motion` (déjà installé). Utilise **`next/image`** → Next uniquement (pour Vite, remplace `<Image>` par `<img>`).
+
+**Import** : `import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero"` (export default)
+
+**Props** :
+```ts
+{
+  mediaType?: 'video' | 'image';   // défaut 'video'
+  mediaSrc: string;                // URL vidéo (mp4 ou youtube.com) ou image
+  posterSrc?: string;              // poster vidéo
+  bgImageSrc: string;              // image de fond (requis)
+  title?: string;                  // séparé en 1er mot / reste, glisse sur les côtés
+  date?: string;
+  scrollToExpand?: string;         // texte d'invite ("Scroll to expand")
+  textBlend?: boolean;             // mix-blend-difference sur le titre
+  children?: ReactNode;            // contenu révélé après expansion
+}
+```
+
+**Gotchas** :
+- **Hijack le scroll global** (`wheel`, `touchmove`, `scroll`) tant que le média n'est pas étendu → à utiliser comme **premier écran de page uniquement**, jamais en milieu de page.
+- Supporte vidéo directe (mp4), embed YouTube (détection auto `youtube.com`), ou image.
+- `next/image` avec domaines externes → penser à autoriser les domaines dans `next.config`.
+- URLs média de la demo : ufs.sh (uploadthing) remplacées par sample MP4 Google + Unsplash.
+
+**Demo** : voir `scroll-expansion-hero.demo.tsx` (toggle Video/Image en haut à droite).
+
+---
+
 ## Notes d'intégration
 
 - Les composants Remotion (marker-highlight, grid-pixelate-wipe, remocn-perspective-marquee) doivent être rendus dans un `<Player>` (`@remotion/player`) ou dans une Composition Remotion. Ils ne s'affichent pas tels quels comme composants React standards.

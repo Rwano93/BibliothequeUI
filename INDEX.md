@@ -65,6 +65,10 @@ Voir [components/README.md](components/README.md) pour la table complète avec p
 | cinematic-landing-hero | community | Hero scroll-driven GSAP — depth card + iPhone mockup + CTAs App Store/Google Play | gsap (+ ScrollTrigger), `@/lib/utils` |
 | glassmorphism-trust-hero | community | Hero 2 colonnes — stats card glass + marquee logos clients + trust signals | lucide-react |
 | card-stack | ruixen | Carousel 3D en éventail — drag/swipe, autoplay, clavier, dots, generic typé | framer-motion, lucide-react, next |
+| splite | spline | Scène 3D interactive Spline (lazy/Suspense) | @splinetool/react-spline, @splinetool/runtime |
+| spotlight | aceternity | Spotlight SVG flou statique (projecteur section sombre) | — (keyframe `animate-spotlight` à ajouter) |
+| spotlight-cursor | ibelick | Spotlight qui suit le curseur (radial gradient, spring) | framer-motion |
+| scroll-expansion-hero | community | Média (vidéo/image) qui s'agrandit au scroll + titre qui se sépare | framer-motion, next/image |
 
 ## 4. Skill UI UX Pro Max — ce qu'il contient
 
